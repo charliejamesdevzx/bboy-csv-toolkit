@@ -6,7 +6,7 @@ import { checkDelimiter, MAX_CELLS } from './reader.js';
 
 // ASCII and full-width forms of the characters that can start a spreadsheet formula. Leading white
 // space is included because some importers trim it; that also covers tab, CR and LF themselves.
-const FORMULA = /^(?:[\t\r\n]|\s*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20])/;
+const FORMULA = /^\s*[\t\r\n=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/;
 const SIGNED_NUMBER = /^[+-]\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
 
 /**

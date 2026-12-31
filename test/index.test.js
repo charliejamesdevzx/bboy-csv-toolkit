@@ -308,3 +308,26 @@ test('stays linear and bounded on hostile input', () => {
   const sparse = Array.from({ length: 5000 }, (_, i) => ({ [`k${i}`]: 1 }));
   assert.throws(() => toCsv(sparse), /Output/);
 });
+
+test('protectFormula guards leading tab, CR and LF after spaces', () => {
+  for (const control of ['\t', '\r', '\n']) {
+    for (const pad of ['', ' ', '   ']) {
+      const cell = `${pad + control}text`;
+      assert.equal(protectFormula(cell), `'${cell}`, JSON.stringify(cell));
+    }
+  }
+  const untouched = [
+    '',
+    '   ',
+    '  text',
+    'a\tb',
+    'a\r\nb',
+    '  a\nb',
+    'text\t',
+    "'\ttext",
+    '\\ttext',
+  ];
+  for (const cell of untouched) {
+    assert.equal(protectFormula(cell), cell, JSON.stringify(cell));
+  }
+});
