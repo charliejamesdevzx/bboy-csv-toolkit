@@ -9,7 +9,7 @@ It reads RFC 4180 CSV with quoted fields, line breaks inside quotes, CRLF or LF 
 Requires Node.js 22 or later.
 
 ```bash
-npm install --global github:charliejamesdevzx/bboy-csv-toolkit#v1.0.0
+npm install --global github:charliejamesdevzx/bboy-csv-toolkit#v1.0.1
 ```
 
 ## Command line
