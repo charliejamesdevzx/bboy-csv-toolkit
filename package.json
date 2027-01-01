@@ -1,6 +1,6 @@
 {
   "name": "bboy-csv-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Validate CSV and convert between CSV and JSON locally, with spreadsheet formula-injection protection.",
   "keywords": [
     "csv",
